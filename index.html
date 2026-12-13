@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gala del Judo Mexicano 2026</title>
+<link rel="icon" href="assets/escudo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
+<style>
+html, body { margin: 0; height: 100%; background: #1A1A1A; overflow: hidden; }
+h1, h2, h3, p { margin: 0; }
+svg, img { display: block; }
+#escena { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+/* solo la diapositiva activa existe en pantalla: al mostrarse, sus animaciones de entrada vuelven a correr */
+#escena > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; display: none; }
+#escena > section.activa { display: block; }
+@media (prefers-reduced-motion: reduce) { #escena * { animation: none !important; } }
+/* Tokens de Identidad Visual FEMEXJUDO (tema claro) */
+body {
+  --verde-bandera: #0B6B3A;
+  --rojo-acento: #C8102E;
+  --dorado-medalla: #C9A227;
+  --tinta: #1A1A1A;
+  --gris-neutro: #6B6B6B;
+  --superficie: #FFFFFF;
+  --superficie-alt: #F5F2EA;
+  /* Movimiento M3 Expressive: curva "emphasized decelerate"; el rebote va en los keyframes */
+  --m3: cubic-bezier(.05,.7,.1,1);
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--tinta);
+}
+section { background: var(--superficie-alt); color: var(--tinta); padding: 128px 128px 160px; }
+.verde { background: var(--verde-bandera); color: var(--superficie-alt); }
+
+/* Columnas de texto */
+.col { display: flex; flex-direction: column; gap: 20px; }
+.amplia { width: 864px; }
+.media { width: 704px; }
+.llena { width: 1664px; }
+.portada { width: 1150px; gap: 28px; }
+.etiquetas { display: flex; gap: 64px; }
+
+/* Escala: 360 / 160 / 128 / 64 / 32 / 24 */
+.mega { position: absolute; left: 128px; bottom: 150px; width: 1600px; font-family: 'Anton', Arial, sans-serif;
+  font-size: 360px; font-weight: 400; line-height: 1; white-space: nowrap; color: var(--superficie-alt);
+  animation: titular 700ms var(--m3) 150ms both; }
+.enorme { font-family: 'Anton', Arial, sans-serif; font-size: 160px; font-weight: 400; line-height: 1.05; color: var(--superficie-alt); }
+.abajo { position: absolute; left: 128px; bottom: 160px; width: 1600px; animation: titular 700ms var(--m3) 150ms both; }
+.nombre { font-family: 'Anton', Arial, sans-serif; font-size: 128px; font-weight: 400; line-height: 1.05; color: var(--tinta); }
+.titulo { font-family: 'Anton', Arial, sans-serif; font-size: 64px; font-weight: 400; line-height: 1.1; color: var(--tinta); }
+.verde .nombre { color: var(--superficie-alt); }
+.verde .titulo { color: var(--superficie-alt); }
+.cifra { font-family: 'Anton', Arial, sans-serif; font-size: 160px; line-height: 1; color: var(--verde-bandera); }
+.ceja { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rojo-acento); }
+.verde .ceja { color: var(--superficie-alt); }
+.bajada { font-size: 32px; font-weight: 600; line-height: 1.4; color: var(--superficie-alt); }
+.dato { font-size: 32px; line-height: 1.4; color: var(--superficie-alt); }
+.estado { font-size: 32px; font-weight: 600; line-height: 1.4; color: var(--tinta); }
+.gris { font-size: 32px; line-height: 1.4; color: var(--gris-neutro); }
+.persona { font-size: 32px; font-weight: 600; line-height: 1.3; color: var(--tinta); }
+.verde .estado { color: var(--superficie-alt); }
+.verde .gris { color: var(--superficie-alt); }
+.verde .persona { color: var(--superficie-alt); }
+
+/* Forma M3 "pill": la división de peso, como en el marcador */
+.peso { font-family: 'Anton', Arial, sans-serif; font-size: 64px; line-height: 1.1; white-space: nowrap;
+  background: var(--tinta); color: var(--superficie-alt); padding: 4px 32px; border-radius: 64px; }
+.verde .peso { background: var(--superficie-alt); color: var(--tinta); }
+.lugar { font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+  background: var(--dorado-medalla); color: var(--tinta); padding: 6px 18px; border-radius: 64px; }
+.renglon { display: flex; gap: 24px; align-items: center; }
+
+/* Forma M3 "cookie": la medalla. El dorado solo aparece aquí y en los lugares, siempre con texto */
+.medalla { position: absolute; width: 240px; height: 240px; animation: medalla 800ms var(--m3) 450ms both; }
+.m-alta { left: 1592px; top: 56px; }
+.m-ancha { left: 1592px; top: 150px; }
+.m-metal { position: absolute; left: 0; top: 58px; width: 240px; text-align: center; font-family: 'Anton', Arial, sans-serif; font-size: 64px; line-height: 1.1; color: var(--tinta); }
+.m-lugar { position: absolute; left: 0; top: 136px; width: 240px; text-align: center; font-size: 24px; font-weight: 700; color: var(--tinta); }
+
+/* Listas de nombres */
+.lista { display: flex; flex-direction: column; gap: 14px; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; }
+.fila { display: flex; gap: 64px; align-items: flex-start; margin-top: 20px; }
+.crece { flex: 1; }
+
+/* Fotos: un solo marco para todas (mismo borde; esquinas M3 extra grandes) */
+.foto-alta, .foto-ancha, .f3, .f-vert, .f-pano, .f8, .f-cartel {
+  object-fit: cover; box-sizing: border-box; border: 6px solid var(--tinta); border-radius: 96px;
+  animation: foto 700ms var(--m3) 100ms both; }
+.foto-alta { position: absolute; left: 1056px; top: 128px; width: 736px; height: 824px; }
+.foto-ancha { position: absolute; left: 896px; top: 241px; width: 896px; height: 598px; }
+.fotos { display: flex; gap: 32px; margin-top: 20px; }
+.f3 { width: 533px; height: 470px; }
+.f-vert { width: 390px; height: 520px; }
+.f-pano { width: 969px; height: 520px; }
+.mosaico { display: grid; grid-template-columns: 200px 200px 200px 200px; gap: 16px; }
+.f8 { width: 200px; height: 250px; border-radius: 48px; }
+.f-cartel { width: 380px; height: 506px; }
+/* El escudo es PNG con transparencia: sin marco ni fondo */
+.escudo { position: absolute; left: 1344px; top: 128px; width: 256px; height: 256px; object-fit: contain;
+  animation: medalla 800ms var(--m3) 300ms both; }
+
+/* Judo: plano de tatamis de fondo */
+.tatami { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+/* Pie fijo */
+.pie { position: absolute; left: 128px; bottom: 64px; width: 800px; font-size: 24px; font-weight: 600; letter-spacing: 1px; color: var(--gris-neutro); }
+.verde .pie { color: var(--superficie-alt); }
+
+/* Entradas con rebote (M3 Expressive). La regla normal es el estado final; todo visible en ~1.2 s */
+@keyframes sube {
+  0% { opacity: 0; transform: translateY(48px) scale(0.94); }
+  60% { opacity: 1; transform: translateY(-8px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); } }
+@keyframes foto {
+  0% { opacity: 0; transform: translateX(96px) rotate(5deg) scale(0.88); }
+  60% { opacity: 1; transform: translateX(-12px) rotate(-1deg) scale(1.02); }
+  100% { opacity: 1; transform: translateX(0px) rotate(0deg) scale(1); } }
+@keyframes medalla {
+  0% { opacity: 0; transform: rotate(-120deg) scale(0.3); }
+  55% { opacity: 1; transform: rotate(14deg) scale(1.14); }
+  80% { opacity: 1; transform: rotate(-5deg) scale(0.97); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); } }
+@keyframes titular {
+  0% { opacity: 0; transform: translateY(160px) scale(0.9); }
+  60% { opacity: 1; transform: translateY(-16px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); } }
+.col > * { animation: sube 500ms var(--m3) both; }
+.col > :nth-child(2) { animation-delay: 80ms; }
+.col > :nth-child(3) { animation-delay: 160ms; }
+.col > :nth-child(4) { animation-delay: 240ms; }
+.col > :nth-child(5) { animation-delay: 320ms; }
+.col > :nth-child(6) { animation-delay: 400ms; }
+.lugar { animation: sube 400ms var(--m3) 300ms both; }
+.lista > * { animation: sube 400ms var(--m3) both; animation-delay: calc(250ms + var(--i, 0) * 40ms); }
+.lista > :nth-child(2) { --i: 1; }
+.lista > :nth-child(3) { --i: 2; }
+.lista > :nth-child(4) { --i: 3; }
+.lista > :nth-child(5) { --i: 4; }
+.lista > :nth-child(6) { --i: 5; }
+.lista > :nth-child(7) { --i: 6; }
+.lista > :nth-child(8) { --i: 7; }
+.lista > :nth-child(9) { --i: 8; }
+.lista > :nth-child(10) { --i: 9; }
+.lista > :nth-child(11) { --i: 10; }
+.lista > :nth-child(12) { --i: 11; }
+.mosaico > :nth-child(2), .fotos > :nth-child(2) { animation-delay: 180ms; }
+.mosaico > :nth-child(3), .fotos > :nth-child(3) { animation-delay: 260ms; }
+.mosaico > :nth-child(4) { animation-delay: 340ms; }
+.mosaico > :nth-child(5) { animation-delay: 180ms; }
+.mosaico > :nth-child(6) { animation-delay: 260ms; }
+.mosaico > :nth-child(7) { animation-delay: 340ms; }
+.mosaico > :nth-child(8) { animation-delay: 420ms; }
+
+</style>
+</head>
+<body>
+<main id="escena" aria-live="polite">
+<section id="portada" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="escudo" src="assets/escudo.png" alt="Escudo de la Federación Mexicana de Judo">
+<div class="col portada">
+<div class="etiquetas"><p class="ceja">Federación Mexicana de Judo</p><p class="ceja">Hajime · comenzamos</p></div>
+<h1 class="enorme">GALA DEL JUDO<br>MEXICANO 2026</h1>
+
+<p class="bajada">En memoria del Sensei André Kolychkine Thompson</p>
+<div class="renglon"><p class="peso">10–13 DIC 2026</p><p class="peso">OAXTEPEC, MORELOS</p></div>
+<p class="dato">Poliforum del Hotel Dorados Convention’s &amp; Resort</p>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub13" class="verde" lang="es" data-transition="push">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<div class="col llena">
+<div class="etiquetas"><p class="ceja">Gala 2026</p><p class="ceja">Categoría</p><p class="ceja">柔道</p></div>
+<p class="bajada">Los más jóvenes abren la gala.</p>
+</div>
+<h1 class="mega">SUB-13</h1>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub13-1" lang="es" data-transition="fade">
+<img class="foto-alta" src="assets/p03_4626918f.jpg" alt="Fotografía de Isabella Espinoza Aleman">
+<div class="col amplia">
+<p class="ceja">Reconocimiento Sub-13</p>
+<h2 class="nombre">ISABELLA ESPINOZA ALEMAN</h2>
+
+<div class="renglon"><p class="peso">−40 KG</p><p class="estado">Nuevo León</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub13-2" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="foto-alta" src="assets/p04_4688005b.jpg" alt="Fotografía de Mateo Gabriel Medina Cruz">
+<div class="col amplia">
+<p class="ceja">Reconocimiento Sub-13</p>
+<h2 class="nombre">MATEO GABRIEL MEDINA CRUZ</h2>
+
+<div class="renglon"><p class="peso">−40 KG</p><p class="estado">Quintana Roo</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub15" class="verde" lang="es" data-transition="push">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<div class="col llena">
+<div class="etiquetas"><p class="ceja">Gala 2026</p><p class="ceja">Categoría</p><p class="ceja">柔道</p></div>
+<p class="bajada">Turno de Sub-15.</p>
+</div>
+<h1 class="mega">SUB-15</h1>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub15-1" lang="es" data-transition="fade">
+<img class="foto-alta" src="assets/p06_9a455f74.jpg" alt="Fotografía de Thaily Sofia Molina Mayo">
+<div class="col amplia">
+<p class="ceja">Reconocimiento Sub-15</p>
+<h2 class="nombre">THAILY SOFIA MOLINA MAYO</h2>
+
+<div class="renglon"><p class="peso">−48 KG</p><p class="estado">Quintana Roo</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub15-2" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="foto-ancha" src="assets/p07_eb9302e9.jpg" alt="Fotografía de Wilian Antonio Guerrero Ávila">
+<div class="col media">
+<p class="ceja">Reconocimiento Sub-15</p>
+<h2 class="nombre">WILIAN ANTONIO GUERRERO ÁVILA</h2>
+
+<div class="renglon"><p class="peso">−48 KG</p><p class="estado">Jalisco</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub18" class="verde" lang="es" data-transition="push">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<div class="col llena">
+<div class="etiquetas"><p class="ceja">Gala 2026</p><p class="ceja">Categoría</p><p class="ceja">柔道</p></div>
+<p class="bajada">Ahora, Sub-18.</p>
+</div>
+<h1 class="mega">SUB-18</h1>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub18-1" lang="es" data-transition="fade">
+<img class="foto-alta" src="assets/p09_645e13ff.jpg" alt="Fotografía de Michel Anguiano Guillen">
+<div class="col amplia">
+<p class="ceja">Reconocimiento Sub-18</p>
+<h2 class="nombre">MICHEL ANGUIANO GUILLEN</h2>
+
+<div class="renglon"><p class="peso">−70 KG</p><p class="estado">Nuevo León</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub18-2" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="foto-alta" src="assets/p10_1359f0a3.jpg" alt="Fotografía de Efraín Carrillo Paredes">
+<div class="col amplia">
+<p class="ceja">Reconocimiento Sub-18</p>
+<h2 class="nombre">EFRAÍN CARRILLO PAREDES</h2>
+
+<div class="renglon"><p class="peso">−66 KG</p><p class="estado">Yucatán</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub21" class="verde" lang="es" data-transition="push">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<div class="col llena">
+<div class="etiquetas"><p class="ceja">Gala 2026</p><p class="ceja">Categoría</p><p class="ceja">柔道</p></div>
+<p class="bajada">Sub-21: la antesala de la categoría mayor.</p>
+</div>
+<h1 class="mega">SUB-21</h1>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub21-1" lang="es" data-transition="fade">
+<img class="foto-alta" src="assets/p12_d557fe85.jpg" alt="Fotografía de Frida Rosario Maya Weinnman">
+<div class="col amplia">
+<p class="ceja">Reconocimiento Sub-21</p>
+<h2 class="nombre">FRIDA ROSARIO MAYA WEINNMAN</h2>
+
+<div class="renglon"><p class="peso">−57 KG</p><p class="estado">Tamaulipas</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="sub21-2" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="foto-alta" src="assets/p13_cebf3775.jpg" alt="Fotografía de Eduardo Sagastegui Becerra">
+<div class="col amplia">
+<p class="ceja">Reconocimiento Sub-21</p>
+<h2 class="nombre">EDUARDO SAGASTEGUI BECERRA</h2>
+
+<div class="renglon"><p class="peso">−60 KG</p><p class="estado">Tamaulipas</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="senior" class="verde" lang="es" data-transition="push">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<div class="col llena">
+<div class="etiquetas"><p class="ceja">Gala 2026</p><p class="ceja">Categoría</p><p class="ceja">柔道</p></div>
+<p class="bajada">Y la categoría mayor.</p>
+</div>
+<h1 class="mega">SENIOR</h1>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="senior-1" lang="es" data-transition="fade">
+<img class="foto-alta" src="assets/p15_a30baddc.jpg" alt="Fotografía de Aylin Tamara Ávila Moya">
+<div class="col amplia">
+<p class="ceja">Reconocimiento Senior</p>
+<h2 class="nombre">AYLIN TAMARA ÁVILA MOYA</h2>
+
+<div class="renglon"><p class="peso">−52 KG</p><p class="estado">Tamaulipas</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="senior-2" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="foto-alta" src="assets/p16_868a2bca.jpg" alt="Fotografía de Diego Damian Diaz">
+<div class="col amplia">
+<p class="ceja">Reconocimiento Senior</p>
+<h2 class="nombre">DIEGO DAMIAN DIAZ</h2>
+
+<div class="renglon"><p class="peso">−90 KG</p><p class="estado">Querétaro</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="inst-afiliados" lang="es" data-transition="fade">
+<img class="foto-ancha" src="assets/p17_53135417.jpg" alt="Fotografía grupal de la Asociación de Judo del Estado de Nuevo León">
+<div class="col media">
+<p class="ceja">Reconocimiento a las asociaciones</p>
+<h2 class="titulo">ASOCIACIÓN DE JUDO DEL ESTADO DE NUEVO LEÓN</h2>
+
+<div class="renglon"><p class="cifra">324</p><p class="estado">afiliados a la FMJ en 2026</p></div>
+<p class="gris">Ninguna asociación tiene más.</p>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="inst-participantes" lang="es" data-transition="fade">
+<div class="col llena">
+<p class="ceja">Reconocimiento a las asociaciones</p>
+<h2 class="titulo">ASOCIACIÓN JUDOKAS DE LA CIUDAD DE MÉXICO</h2>
+<p class="estado">Nadie llevó más judokas a los torneos nacionales de 2026.</p>
+<div class="fotos">
+<img class="f3" src="assets/p18_2b0c025d.jpg" alt="Delegación de judokas de la Ciudad de México">
+<img class="f3" src="assets/p18_8f3ab96e.jpg" alt="Judokas de la Ciudad de México en un torneo nacional">
+<img class="f3" src="assets/p18_b207901a.jpg" alt="Grupo de judokas de la Ciudad de México">
+</div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="inst-sede" lang="es" data-transition="fade">
+<div class="col llena">
+<p class="ceja">Reconocimiento a las asociaciones</p>
+<h2 class="titulo">ASOCIACIÓN DE JUDO DEL ESTADO DE QUERÉTARO</h2>
+<p class="estado">La mejor sede de los torneos nacionales de 2026.</p>
+<div class="fotos">
+<img class="f-vert" src="assets/p19_beb74ee9.jpg" alt="Área de competencia con tatami en la sede de Querétaro">
+<img class="f-pano" src="assets/p19_5de6c30a.jpg" alt="Vista general del torneo nacional en Querétaro">
+</div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="internacionales" class="verde" lang="es" data-transition="push">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<div class="col llena">
+<div class="etiquetas"><p class="ceja">Gala 2026</p><p class="ceja">Selección</p><p class="ceja">柔道</p></div>
+<p class="bajada">También hubo podios con la selección.</p>
+</div>
+<h1 class="enorme abajo">RECONOCIMIENTOS<br>INTERNACIONALES</h1>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="panamericanos" lang="es" data-transition="fade">
+<img class="foto-ancha" src="assets/p21_f00b5131.jpg" alt="Delegación mexicana en los Campeonatos Panamericanos Juveniles, Cancún 2026">
+<div class="col media">
+<p class="ceja">Logro internacional</p>
+<h2 class="titulo">CAMPEONATOS PANAMERICANOS JUVENILES A &amp; B</h2>
+
+<div class="renglon"><p class="peso">CANCÚN 2026</p></div>
+<p class="gris">Ellos subieron al podio.</p>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="pan-1" lang="es" data-transition="fade">
+<img class="foto-ancha" src="assets/p22_16b72927.jpg" alt="Fotografía de Fernando López Romero">
+<div class="medalla m-ancha"><svg aria-label="Medalla" width="240" height="240" viewBox="0 0 240 240"><polygon points="237.0,120.0 235.7,125.1 232.1,129.8 227.1,134.1 221.9,138.0 217.8,141.7 215.6,145.6 215.6,150.1 217.3,155.4 219.8,161.3 222.0,167.5 222.7,173.5 221.3,178.5 217.7,182.2 212.2,184.5 205.7,185.7 199.3,186.5 193.9,187.7 190.0,190.0 187.7,193.9 186.5,199.3 185.7,205.7 184.5,212.2 182.2,217.7 178.5,221.3 173.5,222.7 167.5,222.0 161.3,219.8 155.4,217.3 150.1,215.6 145.6,215.6 141.7,217.8 138.0,221.9 134.1,227.1 129.8,232.1 125.1,235.7 120.0,237.0 114.9,235.7 110.2,232.1 105.9,227.1 102.0,221.9 98.3,217.8 94.4,215.6 89.9,215.6 84.6,217.3 78.7,219.8 72.5,222.0 66.5,222.7 61.5,221.3 57.8,217.7 55.5,212.2 54.3,205.7 53.5,199.3 52.3,193.9 50.0,190.0 46.1,187.7 40.7,186.5 34.3,185.7 27.8,184.5 22.3,182.2 18.7,178.5 17.3,173.5 18.0,167.5 20.2,161.3 22.7,155.4 24.4,150.1 24.4,145.6 22.2,141.7 18.1,138.0 12.9,134.1 7.9,129.8 4.3,125.1 3.0,120.0 4.3,114.9 7.9,110.2 12.9,105.9 18.1,102.0 22.2,98.3 24.4,94.4 24.4,89.9 22.7,84.6 20.2,78.7 18.0,72.5 17.3,66.5 18.7,61.5 22.3,57.8 27.8,55.5 34.3,54.3 40.7,53.5 46.1,52.3 50.0,50.0 52.3,46.1 53.5,40.7 54.3,34.3 55.5,27.8 57.8,22.3 61.5,18.7 66.5,17.3 72.5,18.0 78.7,20.2 84.6,22.7 89.9,24.4 94.4,24.4 98.3,22.2 102.0,18.1 105.9,12.9 110.2,7.9 114.9,4.3 120.0,3.0 125.1,4.3 129.8,7.9 134.1,12.9 138.0,18.1 141.7,22.2 145.6,24.4 150.1,24.4 155.4,22.7 161.3,20.2 167.5,18.0 173.5,17.3 178.5,18.7 182.2,22.3 184.5,27.8 185.7,34.3 186.5,40.7 187.7,46.1 190.0,50.0 193.9,52.3 199.3,53.5 205.7,54.3 212.2,55.5 217.7,57.8 221.3,61.5 222.7,66.5 222.0,72.5 219.8,78.7 217.3,84.6 215.6,89.9 215.6,94.4 217.8,98.3 221.9,102.0 227.1,105.9 232.1,110.2 235.7,114.9" fill="#C9A227" stroke="#1A1A1A" stroke-width="6"/></svg><p class="m-metal">ORO</p><p class="m-lugar">1.er lugar</p></div>
+<div class="col media">
+<p class="ceja">Panamericanos Juveniles · Cancún 2026</p>
+<h2 class="nombre">FERNANDO LÓPEZ ROMERO</h2>
+
+<div class="renglon"><p class="peso">−60 KG</p><p class="estado">Sub-15 · Tabasco</p></div>
+<p class="gris">Con su entrenador Marco Antonio Pegueros Lara</p>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="pan-2" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="foto-ancha" src="assets/p23_923e228f.jpg" alt="Fotografía de Eduardo Kaled Salazar">
+<div class="medalla m-ancha"><svg aria-label="Medalla" width="240" height="240" viewBox="0 0 240 240"><polygon points="237.0,120.0 235.7,125.1 232.1,129.8 227.1,134.1 221.9,138.0 217.8,141.7 215.6,145.6 215.6,150.1 217.3,155.4 219.8,161.3 222.0,167.5 222.7,173.5 221.3,178.5 217.7,182.2 212.2,184.5 205.7,185.7 199.3,186.5 193.9,187.7 190.0,190.0 187.7,193.9 186.5,199.3 185.7,205.7 184.5,212.2 182.2,217.7 178.5,221.3 173.5,222.7 167.5,222.0 161.3,219.8 155.4,217.3 150.1,215.6 145.6,215.6 141.7,217.8 138.0,221.9 134.1,227.1 129.8,232.1 125.1,235.7 120.0,237.0 114.9,235.7 110.2,232.1 105.9,227.1 102.0,221.9 98.3,217.8 94.4,215.6 89.9,215.6 84.6,217.3 78.7,219.8 72.5,222.0 66.5,222.7 61.5,221.3 57.8,217.7 55.5,212.2 54.3,205.7 53.5,199.3 52.3,193.9 50.0,190.0 46.1,187.7 40.7,186.5 34.3,185.7 27.8,184.5 22.3,182.2 18.7,178.5 17.3,173.5 18.0,167.5 20.2,161.3 22.7,155.4 24.4,150.1 24.4,145.6 22.2,141.7 18.1,138.0 12.9,134.1 7.9,129.8 4.3,125.1 3.0,120.0 4.3,114.9 7.9,110.2 12.9,105.9 18.1,102.0 22.2,98.3 24.4,94.4 24.4,89.9 22.7,84.6 20.2,78.7 18.0,72.5 17.3,66.5 18.7,61.5 22.3,57.8 27.8,55.5 34.3,54.3 40.7,53.5 46.1,52.3 50.0,50.0 52.3,46.1 53.5,40.7 54.3,34.3 55.5,27.8 57.8,22.3 61.5,18.7 66.5,17.3 72.5,18.0 78.7,20.2 84.6,22.7 89.9,24.4 94.4,24.4 98.3,22.2 102.0,18.1 105.9,12.9 110.2,7.9 114.9,4.3 120.0,3.0 125.1,4.3 129.8,7.9 134.1,12.9 138.0,18.1 141.7,22.2 145.6,24.4 150.1,24.4 155.4,22.7 161.3,20.2 167.5,18.0 173.5,17.3 178.5,18.7 182.2,22.3 184.5,27.8 185.7,34.3 186.5,40.7 187.7,46.1 190.0,50.0 193.9,52.3 199.3,53.5 205.7,54.3 212.2,55.5 217.7,57.8 221.3,61.5 222.7,66.5 222.0,72.5 219.8,78.7 217.3,84.6 215.6,89.9 215.6,94.4 217.8,98.3 221.9,102.0 227.1,105.9 232.1,110.2 235.7,114.9" fill="#C9A227" stroke="#1A1A1A" stroke-width="6"/></svg><p class="m-metal">PLATA</p><p class="m-lugar">2.º lugar</p></div>
+<div class="col media">
+<p class="ceja">Panamericanos Juveniles · Cancún 2026</p>
+<h2 class="nombre">EDUARDO KALED SALAZAR</h2>
+
+<div class="renglon"><p class="peso">+73 KG</p><p class="estado">Sub-13 · Chihuahua</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="pan-3" lang="es" data-transition="fade">
+<img class="foto-ancha" src="assets/p24_64c79d17.jpg" alt="Fotografía de Isabella Espinoza Aleman">
+<div class="medalla m-ancha"><svg aria-label="Medalla" width="240" height="240" viewBox="0 0 240 240"><polygon points="237.0,120.0 235.7,125.1 232.1,129.8 227.1,134.1 221.9,138.0 217.8,141.7 215.6,145.6 215.6,150.1 217.3,155.4 219.8,161.3 222.0,167.5 222.7,173.5 221.3,178.5 217.7,182.2 212.2,184.5 205.7,185.7 199.3,186.5 193.9,187.7 190.0,190.0 187.7,193.9 186.5,199.3 185.7,205.7 184.5,212.2 182.2,217.7 178.5,221.3 173.5,222.7 167.5,222.0 161.3,219.8 155.4,217.3 150.1,215.6 145.6,215.6 141.7,217.8 138.0,221.9 134.1,227.1 129.8,232.1 125.1,235.7 120.0,237.0 114.9,235.7 110.2,232.1 105.9,227.1 102.0,221.9 98.3,217.8 94.4,215.6 89.9,215.6 84.6,217.3 78.7,219.8 72.5,222.0 66.5,222.7 61.5,221.3 57.8,217.7 55.5,212.2 54.3,205.7 53.5,199.3 52.3,193.9 50.0,190.0 46.1,187.7 40.7,186.5 34.3,185.7 27.8,184.5 22.3,182.2 18.7,178.5 17.3,173.5 18.0,167.5 20.2,161.3 22.7,155.4 24.4,150.1 24.4,145.6 22.2,141.7 18.1,138.0 12.9,134.1 7.9,129.8 4.3,125.1 3.0,120.0 4.3,114.9 7.9,110.2 12.9,105.9 18.1,102.0 22.2,98.3 24.4,94.4 24.4,89.9 22.7,84.6 20.2,78.7 18.0,72.5 17.3,66.5 18.7,61.5 22.3,57.8 27.8,55.5 34.3,54.3 40.7,53.5 46.1,52.3 50.0,50.0 52.3,46.1 53.5,40.7 54.3,34.3 55.5,27.8 57.8,22.3 61.5,18.7 66.5,17.3 72.5,18.0 78.7,20.2 84.6,22.7 89.9,24.4 94.4,24.4 98.3,22.2 102.0,18.1 105.9,12.9 110.2,7.9 114.9,4.3 120.0,3.0 125.1,4.3 129.8,7.9 134.1,12.9 138.0,18.1 141.7,22.2 145.6,24.4 150.1,24.4 155.4,22.7 161.3,20.2 167.5,18.0 173.5,17.3 178.5,18.7 182.2,22.3 184.5,27.8 185.7,34.3 186.5,40.7 187.7,46.1 190.0,50.0 193.9,52.3 199.3,53.5 205.7,54.3 212.2,55.5 217.7,57.8 221.3,61.5 222.7,66.5 222.0,72.5 219.8,78.7 217.3,84.6 215.6,89.9 215.6,94.4 217.8,98.3 221.9,102.0 227.1,105.9 232.1,110.2 235.7,114.9" fill="#C9A227" stroke="#1A1A1A" stroke-width="6"/></svg><p class="m-metal">PLATA</p><p class="m-lugar">2.º lugar</p></div>
+<div class="col media">
+<p class="ceja">Panamericanos Juveniles · Cancún 2026</p>
+<h2 class="nombre">ISABELLA ESPINOZA ALEMAN</h2>
+
+<div class="renglon"><p class="peso">−49 KG</p><p class="estado">Sub-13 · Nuevo León</p></div>
+<p class="gris">Con su entrenadora Adilene Alonso</p>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="pan-4" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="foto-alta" src="assets/p25_c6d226ae.jpg" alt="Fotografía de Georgina Weinnman">
+<div class="medalla m-alta"><svg aria-label="Medalla" width="240" height="240" viewBox="0 0 240 240"><polygon points="237.0,120.0 235.7,125.1 232.1,129.8 227.1,134.1 221.9,138.0 217.8,141.7 215.6,145.6 215.6,150.1 217.3,155.4 219.8,161.3 222.0,167.5 222.7,173.5 221.3,178.5 217.7,182.2 212.2,184.5 205.7,185.7 199.3,186.5 193.9,187.7 190.0,190.0 187.7,193.9 186.5,199.3 185.7,205.7 184.5,212.2 182.2,217.7 178.5,221.3 173.5,222.7 167.5,222.0 161.3,219.8 155.4,217.3 150.1,215.6 145.6,215.6 141.7,217.8 138.0,221.9 134.1,227.1 129.8,232.1 125.1,235.7 120.0,237.0 114.9,235.7 110.2,232.1 105.9,227.1 102.0,221.9 98.3,217.8 94.4,215.6 89.9,215.6 84.6,217.3 78.7,219.8 72.5,222.0 66.5,222.7 61.5,221.3 57.8,217.7 55.5,212.2 54.3,205.7 53.5,199.3 52.3,193.9 50.0,190.0 46.1,187.7 40.7,186.5 34.3,185.7 27.8,184.5 22.3,182.2 18.7,178.5 17.3,173.5 18.0,167.5 20.2,161.3 22.7,155.4 24.4,150.1 24.4,145.6 22.2,141.7 18.1,138.0 12.9,134.1 7.9,129.8 4.3,125.1 3.0,120.0 4.3,114.9 7.9,110.2 12.9,105.9 18.1,102.0 22.2,98.3 24.4,94.4 24.4,89.9 22.7,84.6 20.2,78.7 18.0,72.5 17.3,66.5 18.7,61.5 22.3,57.8 27.8,55.5 34.3,54.3 40.7,53.5 46.1,52.3 50.0,50.0 52.3,46.1 53.5,40.7 54.3,34.3 55.5,27.8 57.8,22.3 61.5,18.7 66.5,17.3 72.5,18.0 78.7,20.2 84.6,22.7 89.9,24.4 94.4,24.4 98.3,22.2 102.0,18.1 105.9,12.9 110.2,7.9 114.9,4.3 120.0,3.0 125.1,4.3 129.8,7.9 134.1,12.9 138.0,18.1 141.7,22.2 145.6,24.4 150.1,24.4 155.4,22.7 161.3,20.2 167.5,18.0 173.5,17.3 178.5,18.7 182.2,22.3 184.5,27.8 185.7,34.3 186.5,40.7 187.7,46.1 190.0,50.0 193.9,52.3 199.3,53.5 205.7,54.3 212.2,55.5 217.7,57.8 221.3,61.5 222.7,66.5 222.0,72.5 219.8,78.7 217.3,84.6 215.6,89.9 215.6,94.4 217.8,98.3 221.9,102.0 227.1,105.9 232.1,110.2 235.7,114.9" fill="#C9A227" stroke="#1A1A1A" stroke-width="6"/></svg><p class="m-metal">BRONCE</p><p class="m-lugar">3.er lugar</p></div>
+<div class="col amplia">
+<p class="ceja">Panamericanos Juveniles · Cancún 2026</p>
+<h2 class="nombre">GEORGINA WEINNMAN</h2>
+
+<div class="renglon"><p class="peso">−32 KG</p><p class="estado">Sub-13 · Tamaulipas</p></div>
+<p class="gris">Con sus entrenadores Ana Toy y Eduardo Araujo</p>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="pan-5" lang="es" data-transition="fade">
+<img class="foto-alta" src="assets/p26_dd1c0403.jpg" alt="Fotografía de Elvis Jozef Ramos Garcia">
+<div class="medalla m-alta"><svg aria-label="Medalla" width="240" height="240" viewBox="0 0 240 240"><polygon points="237.0,120.0 235.7,125.1 232.1,129.8 227.1,134.1 221.9,138.0 217.8,141.7 215.6,145.6 215.6,150.1 217.3,155.4 219.8,161.3 222.0,167.5 222.7,173.5 221.3,178.5 217.7,182.2 212.2,184.5 205.7,185.7 199.3,186.5 193.9,187.7 190.0,190.0 187.7,193.9 186.5,199.3 185.7,205.7 184.5,212.2 182.2,217.7 178.5,221.3 173.5,222.7 167.5,222.0 161.3,219.8 155.4,217.3 150.1,215.6 145.6,215.6 141.7,217.8 138.0,221.9 134.1,227.1 129.8,232.1 125.1,235.7 120.0,237.0 114.9,235.7 110.2,232.1 105.9,227.1 102.0,221.9 98.3,217.8 94.4,215.6 89.9,215.6 84.6,217.3 78.7,219.8 72.5,222.0 66.5,222.7 61.5,221.3 57.8,217.7 55.5,212.2 54.3,205.7 53.5,199.3 52.3,193.9 50.0,190.0 46.1,187.7 40.7,186.5 34.3,185.7 27.8,184.5 22.3,182.2 18.7,178.5 17.3,173.5 18.0,167.5 20.2,161.3 22.7,155.4 24.4,150.1 24.4,145.6 22.2,141.7 18.1,138.0 12.9,134.1 7.9,129.8 4.3,125.1 3.0,120.0 4.3,114.9 7.9,110.2 12.9,105.9 18.1,102.0 22.2,98.3 24.4,94.4 24.4,89.9 22.7,84.6 20.2,78.7 18.0,72.5 17.3,66.5 18.7,61.5 22.3,57.8 27.8,55.5 34.3,54.3 40.7,53.5 46.1,52.3 50.0,50.0 52.3,46.1 53.5,40.7 54.3,34.3 55.5,27.8 57.8,22.3 61.5,18.7 66.5,17.3 72.5,18.0 78.7,20.2 84.6,22.7 89.9,24.4 94.4,24.4 98.3,22.2 102.0,18.1 105.9,12.9 110.2,7.9 114.9,4.3 120.0,3.0 125.1,4.3 129.8,7.9 134.1,12.9 138.0,18.1 141.7,22.2 145.6,24.4 150.1,24.4 155.4,22.7 161.3,20.2 167.5,18.0 173.5,17.3 178.5,18.7 182.2,22.3 184.5,27.8 185.7,34.3 186.5,40.7 187.7,46.1 190.0,50.0 193.9,52.3 199.3,53.5 205.7,54.3 212.2,55.5 217.7,57.8 221.3,61.5 222.7,66.5 222.0,72.5 219.8,78.7 217.3,84.6 215.6,89.9 215.6,94.4 217.8,98.3 221.9,102.0 227.1,105.9 232.1,110.2 235.7,114.9" fill="#C9A227" stroke="#1A1A1A" stroke-width="6"/></svg><p class="m-metal">BRONCE</p><p class="m-lugar">3.er lugar</p></div>
+<div class="col amplia">
+<p class="ceja">Panamericanos Juveniles · Cancún 2026</p>
+<h2 class="nombre">ELVIS JOZEF RAMOS GARCIA</h2>
+
+<div class="renglon"><p class="peso">−73 KG</p><p class="estado">Sub-13 · Chiapas</p></div>
+<p class="gris">Con su entrenador Osmani López Samada</p>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="equipos" class="verde" lang="es" data-transition="push">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<div class="col llena">
+<div class="etiquetas"><p class="ceja">Gala 2026</p><p class="ceja">Panamericano A&amp;B · Cancún 2026</p><p class="ceja">柔道</p></div>
+<p class="bajada">En equipo también se gana.</p>
+</div>
+<h1 class="enorme abajo">EQUIPOS MIXTOS</h1>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="equipos-sub13" lang="es" data-transition="fade">
+<img class="foto-alta" src="assets/p28_64e132f9.jpg" alt="Fotografía de Emilia Morales">
+<div class="medalla m-alta"><svg aria-label="Medalla" width="240" height="240" viewBox="0 0 240 240"><polygon points="237.0,120.0 235.7,125.1 232.1,129.8 227.1,134.1 221.9,138.0 217.8,141.7 215.6,145.6 215.6,150.1 217.3,155.4 219.8,161.3 222.0,167.5 222.7,173.5 221.3,178.5 217.7,182.2 212.2,184.5 205.7,185.7 199.3,186.5 193.9,187.7 190.0,190.0 187.7,193.9 186.5,199.3 185.7,205.7 184.5,212.2 182.2,217.7 178.5,221.3 173.5,222.7 167.5,222.0 161.3,219.8 155.4,217.3 150.1,215.6 145.6,215.6 141.7,217.8 138.0,221.9 134.1,227.1 129.8,232.1 125.1,235.7 120.0,237.0 114.9,235.7 110.2,232.1 105.9,227.1 102.0,221.9 98.3,217.8 94.4,215.6 89.9,215.6 84.6,217.3 78.7,219.8 72.5,222.0 66.5,222.7 61.5,221.3 57.8,217.7 55.5,212.2 54.3,205.7 53.5,199.3 52.3,193.9 50.0,190.0 46.1,187.7 40.7,186.5 34.3,185.7 27.8,184.5 22.3,182.2 18.7,178.5 17.3,173.5 18.0,167.5 20.2,161.3 22.7,155.4 24.4,150.1 24.4,145.6 22.2,141.7 18.1,138.0 12.9,134.1 7.9,129.8 4.3,125.1 3.0,120.0 4.3,114.9 7.9,110.2 12.9,105.9 18.1,102.0 22.2,98.3 24.4,94.4 24.4,89.9 22.7,84.6 20.2,78.7 18.0,72.5 17.3,66.5 18.7,61.5 22.3,57.8 27.8,55.5 34.3,54.3 40.7,53.5 46.1,52.3 50.0,50.0 52.3,46.1 53.5,40.7 54.3,34.3 55.5,27.8 57.8,22.3 61.5,18.7 66.5,17.3 72.5,18.0 78.7,20.2 84.6,22.7 89.9,24.4 94.4,24.4 98.3,22.2 102.0,18.1 105.9,12.9 110.2,7.9 114.9,4.3 120.0,3.0 125.1,4.3 129.8,7.9 134.1,12.9 138.0,18.1 141.7,22.2 145.6,24.4 150.1,24.4 155.4,22.7 161.3,20.2 167.5,18.0 173.5,17.3 178.5,18.7 182.2,22.3 184.5,27.8 185.7,34.3 186.5,40.7 187.7,46.1 190.0,50.0 193.9,52.3 199.3,53.5 205.7,54.3 212.2,55.5 217.7,57.8 221.3,61.5 222.7,66.5 222.0,72.5 219.8,78.7 217.3,84.6 215.6,89.9 215.6,94.4 217.8,98.3 221.9,102.0 227.1,105.9 232.1,110.2 235.7,114.9" fill="#C9A227" stroke="#1A1A1A" stroke-width="6"/></svg><p class="m-metal">PLATA</p><p class="m-lugar">2.º lugar</p></div>
+<div class="col amplia">
+<p class="ceja">Equipos mixtos · Cancún 2026</p>
+<h2 class="nombre">EMILIA MORALES</h2>
+
+<div class="renglon"><p class="estado">Sub-13 · Cali 1971</p></div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="equipos-sub15" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="foto-ancha" src="assets/p29_1b72a7d3.jpg" alt="Equipos mixtos formados en el Campeonato Panamericano, Cancún 2026">
+<div class="medalla m-ancha"><svg aria-label="Medalla" width="240" height="240" viewBox="0 0 240 240"><polygon points="237.0,120.0 235.7,125.1 232.1,129.8 227.1,134.1 221.9,138.0 217.8,141.7 215.6,145.6 215.6,150.1 217.3,155.4 219.8,161.3 222.0,167.5 222.7,173.5 221.3,178.5 217.7,182.2 212.2,184.5 205.7,185.7 199.3,186.5 193.9,187.7 190.0,190.0 187.7,193.9 186.5,199.3 185.7,205.7 184.5,212.2 182.2,217.7 178.5,221.3 173.5,222.7 167.5,222.0 161.3,219.8 155.4,217.3 150.1,215.6 145.6,215.6 141.7,217.8 138.0,221.9 134.1,227.1 129.8,232.1 125.1,235.7 120.0,237.0 114.9,235.7 110.2,232.1 105.9,227.1 102.0,221.9 98.3,217.8 94.4,215.6 89.9,215.6 84.6,217.3 78.7,219.8 72.5,222.0 66.5,222.7 61.5,221.3 57.8,217.7 55.5,212.2 54.3,205.7 53.5,199.3 52.3,193.9 50.0,190.0 46.1,187.7 40.7,186.5 34.3,185.7 27.8,184.5 22.3,182.2 18.7,178.5 17.3,173.5 18.0,167.5 20.2,161.3 22.7,155.4 24.4,150.1 24.4,145.6 22.2,141.7 18.1,138.0 12.9,134.1 7.9,129.8 4.3,125.1 3.0,120.0 4.3,114.9 7.9,110.2 12.9,105.9 18.1,102.0 22.2,98.3 24.4,94.4 24.4,89.9 22.7,84.6 20.2,78.7 18.0,72.5 17.3,66.5 18.7,61.5 22.3,57.8 27.8,55.5 34.3,54.3 40.7,53.5 46.1,52.3 50.0,50.0 52.3,46.1 53.5,40.7 54.3,34.3 55.5,27.8 57.8,22.3 61.5,18.7 66.5,17.3 72.5,18.0 78.7,20.2 84.6,22.7 89.9,24.4 94.4,24.4 98.3,22.2 102.0,18.1 105.9,12.9 110.2,7.9 114.9,4.3 120.0,3.0 125.1,4.3 129.8,7.9 134.1,12.9 138.0,18.1 141.7,22.2 145.6,24.4 150.1,24.4 155.4,22.7 161.3,20.2 167.5,18.0 173.5,17.3 178.5,18.7 182.2,22.3 184.5,27.8 185.7,34.3 186.5,40.7 187.7,46.1 190.0,50.0 193.9,52.3 199.3,53.5 205.7,54.3 212.2,55.5 217.7,57.8 221.3,61.5 222.7,66.5 222.0,72.5 219.8,78.7 217.3,84.6 215.6,89.9 215.6,94.4 217.8,98.3 221.9,102.0 227.1,105.9 232.1,110.2 235.7,114.9" fill="#C9A227" stroke="#1A1A1A" stroke-width="6"/></svg><p class="m-metal">BRONCE</p><p class="m-lugar">3.er lugar</p></div>
+<div class="col media">
+<p class="ceja">Equipos mixtos · Cancún 2026</p>
+<h2 class="titulo">SUB-15 · PEKÍN 2008</h2>
+
+<div class="lista dos">
+<p class="persona">Viggo Madrid</p>
+<p class="persona">Ximena Lujan</p>
+<p class="persona">Diego Gomez</p>
+<p class="persona">Mirza Perez</p>
+<p class="persona">Alan Martinez</p>
+<p class="persona">Azul Alcudia</p>
+<p class="persona">Rodolfo Meza</p>
+<p class="persona">Silvia Cruz</p>
+<p class="persona">Eduardo Hernandez</p>
+<p class="persona">Yue Piñon</p>
+</div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="cac" lang="es" data-transition="fade">
+<div class="col llena">
+<p class="ceja">Nueve medallas individuales · Santo Domingo 2026</p>
+<h2 class="titulo">JUEGOS CENTROAMERICANOS Y DEL CARIBE</h2>
+<div class="fila">
+<div class="lista">
+<div class="renglon"><p class="lugar">Plata</p><p class="persona">Prisca Guadalupe Awiti Alcaraz</p></div>
+<div class="renglon"><p class="lugar">Plata</p><p class="persona">Robin Sergio Jara Arana</p></div>
+<div class="renglon"><p class="lugar">Plata</p><p class="persona">Ulises Mendez Cobos</p></div>
+<div class="renglon"><p class="lugar">Plata</p><p class="persona">Gilberto Cardoso Martínez</p></div>
+<div class="renglon"><p class="lugar">Bronce</p><p class="persona">Paulina Lizbeth Martinez Claro</p></div>
+<div class="renglon"><p class="lugar">Bronce</p><p class="persona">Katia Castillo Bustos</p></div>
+<div class="renglon"><p class="lugar">Bronce</p><p class="persona">Diego Damian Diaz</p></div>
+<div class="renglon"><p class="lugar">Bronce</p><p class="persona">Alexis Armando Esquivel Herrera</p></div>
+<div class="renglon"><p class="lugar">Bronce</p><p class="persona">Sergio del Sol Peñuñuri</p></div>
+</div>
+<div class="mosaico">
+<img class="f8" src="assets/p30_04620107.jpg" alt="Medallista mexicano en Santo Domingo 2026">
+<img class="f8" src="assets/p30_0ec64ff7.jpg" alt="Medallista mexicano en Santo Domingo 2026">
+<img class="f8" src="assets/p30_31bb4c4d.jpg" alt="Medallista mexicano en Santo Domingo 2026">
+<img class="f8" src="assets/p30_55aef7ee.jpg" alt="Medallista mexicano en Santo Domingo 2026">
+<img class="f8" src="assets/p30_8c30dbdc.jpg" alt="Medallista mexicano en Santo Domingo 2026">
+<img class="f8" src="assets/p30_c04c82f5.jpg" alt="Medallista mexicano en Santo Domingo 2026">
+<img class="f8" src="assets/p30_d0fd373c.jpg" alt="Medallista mexicano en Santo Domingo 2026">
+<img class="f8" src="assets/p30_ed3f0327.jpg" alt="Medallista mexicano en Santo Domingo 2026">
+</div>
+</div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="cac-equipos" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<div class="col llena">
+<div class="renglon"><p class="lugar">Plata</p><p class="ceja">Y una más, en equipo · Santo Domingo 2026</p></div>
+<h2 class="titulo">EQUIPOS MIXTOS · CENTROAMERICANOS Y DEL CARIBE</h2>
+<div class="fila">
+<div class="lista dos crece">
+<p class="persona">Paulina Lizbeth Martínez Claro</p>
+<p class="persona">Iliana Naomi Pozo Flores</p>
+<p class="persona">Prisca Guadalupe Awiti Alcaraz</p>
+<p class="persona">Katia Castillo Bustos</p>
+<p class="persona">Norma Liliana Cardenas Melendez</p>
+<p class="persona">Moises Aaron Rosado del Angel</p>
+<p class="persona">Robin Sergio Jara Arana</p>
+<p class="persona">Ulises Mendez Cobos</p>
+<p class="persona">Gilberto Cardoso Martinez</p>
+<p class="persona">Diego Damian Diaz</p>
+<p class="persona">Alexis Armando Esquivel Herrera</p>
+<p class="persona">Sergio del Sol Peñuñuri</p>
+</div>
+<img class="f-cartel" src="assets/p31_f5dd7573.jpg" alt="Cartel del equipo mixto mexicano, medalla de plata en Santo Domingo 2026">
+</div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="gymnasiade" lang="es" data-transition="fade">
+<img class="foto-ancha" src="assets/p32_f7b1a6d6.jpg" alt="Tres medallistas mexicanas en la ISF Gymnasiade">
+<div class="col media">
+<p class="ceja">A días de esta gala</p>
+<h2 class="titulo">ISF GYMNASIADE U18 · RÍO DE JANEIRO</h2>
+
+<p class="gris">Del 3 al 8 de diciembre de 2026</p>
+<div class="lista">
+<div class="renglon"><p class="lugar">Plata</p><p class="persona">Caridad Ramos</p></div>
+<div class="renglon"><p class="lugar">Bronce</p><p class="persona">Jennifer Guerrero</p></div>
+<div class="renglon"><p class="lugar">Bronce</p><p class="persona">Michel Anguiano</p></div>
+</div>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="salon-fama" class="verde" lang="es" data-transition="fade">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<img class="foto-ancha" src="assets/p33_13e0cfa6.jpg" alt="Ceremonia del Salón de la Fama CODEME 2026">
+<div class="col media">
+<p class="ceja">Salón de la Fama CODEME 2026</p>
+<h2 class="titulo">PROF. MANUEL LARRAÑAGA BONAVIDES Y RIVERA</h2>
+
+<p class="estado">Su nombre ya está en el Salón de la Fama.</p>
+</div>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+<section id="cierre" class="verde" lang="es" data-transition="push">
+<svg class="tatami" aria-label="Acomodo de tatamis de un dojo" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="460" y="0" width="1460" height="1080" fill="#1A1A1A" fill-opacity="0.16"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="460" y1="0" x2="460" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="940" y1="0" x2="940" y2="1080"/><line x1="1180" y1="0" x2="1180" y2="1080"/><line x1="1420" y1="0" x2="1420" y2="1080"/><line x1="1660" y1="0" x2="1660" y2="1080"/><line x1="1900" y1="0" x2="1900" y2="1080"/><line x1="460" y1="60" x2="1920" y2="60"/><line x1="460" y1="300" x2="1920" y2="300"/><line x1="460" y1="540" x2="1920" y2="540"/><line x1="460" y1="780" x2="1920" y2="780"/><line x1="460" y1="1020" x2="1920" y2="1020"/><line x1="580" y1="60" x2="580" y2="300"/><line x1="460" y1="420" x2="700" y2="420"/><line x1="580" y1="540" x2="580" y2="780"/><line x1="460" y1="900" x2="700" y2="900"/><line x1="580" y1="1020" x2="580" y2="1080"/><line x1="820" y1="0" x2="820" y2="60"/><line x1="700" y1="180" x2="940" y2="180"/><line x1="820" y1="300" x2="820" y2="540"/><line x1="700" y1="660" x2="940" y2="660"/><line x1="820" y1="780" x2="820" y2="1020"/><line x1="1060" y1="60" x2="1060" y2="300"/><line x1="940" y1="420" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1060" y2="780"/><line x1="940" y1="900" x2="1180" y2="900"/><line x1="1060" y1="1020" x2="1060" y2="1080"/><line x1="1300" y1="0" x2="1300" y2="60"/><line x1="1180" y1="180" x2="1420" y2="180"/><line x1="1300" y1="300" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1300" y2="1020"/><line x1="1540" y1="60" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1660" y2="420"/><line x1="1540" y1="540" x2="1540" y2="780"/><line x1="1420" y1="900" x2="1660" y2="900"/><line x1="1540" y1="1020" x2="1540" y2="1080"/><line x1="1780" y1="0" x2="1780" y2="60"/><line x1="1660" y1="180" x2="1900" y2="180"/><line x1="1780" y1="300" x2="1780" y2="540"/><line x1="1660" y1="660" x2="1900" y2="660"/><line x1="1780" y1="780" x2="1780" y2="1020"/><line x1="1900" y1="420" x2="1920" y2="420"/><line x1="1900" y1="900" x2="1920" y2="900"/></g><rect x="820" y="180" width="720" height="720" fill="#0D5E35"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="820" y1="180" x2="820" y2="900"/><line x1="1060" y1="180" x2="1060" y2="900"/><line x1="1300" y1="180" x2="1300" y2="900"/><line x1="1540" y1="180" x2="1540" y2="900"/><line x1="820" y1="180" x2="1540" y2="180"/><line x1="820" y1="420" x2="1540" y2="420"/><line x1="820" y1="660" x2="1540" y2="660"/><line x1="820" y1="900" x2="1540" y2="900"/><line x1="820" y1="300" x2="1060" y2="300"/><line x1="940" y1="420" x2="940" y2="660"/><line x1="820" y1="780" x2="1060" y2="780"/><line x1="1180" y1="180" x2="1180" y2="420"/><line x1="1060" y1="540" x2="1300" y2="540"/><line x1="1180" y1="660" x2="1180" y2="900"/><line x1="1300" y1="300" x2="1540" y2="300"/><line x1="1420" y1="420" x2="1420" y2="660"/><line x1="1300" y1="780" x2="1540" y2="780"/></g><path fill-rule="evenodd" d="M700 60H1660V1020H700ZM820 180V900H1540V180Z" fill="#0E7842" stroke="#F5F2EA" stroke-opacity="0.45" stroke-width="4"/><g stroke="#F5F2EA" stroke-opacity="0.18" stroke-width="3"><line x1="940" y1="60" x2="940" y2="180"/><line x1="1180" y1="60" x2="1180" y2="180"/><line x1="1420" y1="60" x2="1420" y2="180"/><line x1="940" y1="900" x2="940" y2="1020"/><line x1="1180" y1="900" x2="1180" y2="1020"/><line x1="1420" y1="900" x2="1420" y2="1020"/><line x1="700" y1="180" x2="820" y2="180"/><line x1="700" y1="420" x2="820" y2="420"/><line x1="700" y1="660" x2="820" y2="660"/><line x1="700" y1="900" x2="820" y2="900"/><line x1="1540" y1="180" x2="1660" y2="180"/><line x1="1540" y1="420" x2="1660" y2="420"/><line x1="1540" y1="660" x2="1660" y2="660"/><line x1="1540" y1="900" x2="1660" y2="900"/></g></svg>
+<div class="col llena">
+<div class="etiquetas"><p class="ceja">Gala 2026</p><p class="ceja">El saludo final</p><p class="ceja">柔道</p></div>
+<p class="bajada">Gracias por otro año en el tatami.</p>
+</div>
+<h1 class="mega">gracias!</h1>
+<p class="pie">柔道 · Gala del Judo Mexicano 2026</p>
+</section>
+</main>
+<script>
+(function () {
+  var escena = document.getElementById('escena');
+  var ds = escena.querySelectorAll(':scope > section');
+  var i = 0;
+  function ajustar() {
+    var k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    escena.style.transform = 'scale(' + k + ') translate(-50%, -50%)';
+  }
+  function ir(n) {
+    n = Math.max(0, Math.min(ds.length - 1, n));
+    ds[i].classList.remove('activa');
+    i = n;
+    ds[i].classList.add('activa');
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('resize', ajustar);
+  addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); ir(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); ir(i - 1); }
+    else if (e.key === 'Home') ir(0);
+    else if (e.key === 'End') ir(ds.length - 1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    }
+  });
+  // clic o toque: mitad derecha avanza, mitad izquierda regresa
+  addEventListener('click', function (e) { ir(i + (e.clientX > innerWidth / 2 ? 1 : -1)); });
+  var x0 = null;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { e.preventDefault(); ir(i + (dx < 0 ? 1 : -1)); }
+  });
+  ajustar();
+  ir((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
